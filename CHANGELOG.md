@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- Enum variants and type names with underscores (`HTTP1_1Required`, `ErrorCode.HTTP1_1Required`) highlight as types.
+- ALL_CAPS package and owner qualifiers (`HTTP.Version`, `IO.Error`, `HPACK.Encoder`) highlight as namespaces.
+- ALL_CAPS type declarations (`struct URI`, `enum ISO8601`), struct literals (`URI{}`), enum variants (`HTTP1_0`, `HTTP1_1`, `HTTP2`), and qualified variants (`Version.HTTP1_1`) highlight as types. Declared and bare constants (`const Duration.ZERO`, `MAX_SIZE`) stay constants.
+
 ## [0.6.0] - 2026-10-10
 
 Supports features for Koja 0.20.
@@ -72,7 +80,9 @@ Supports features for Koja 0.19.
 
 Initial release.
 
-[unreleased]: https://github.com/koja-lang/vscode-koja/compare/v0.4.0...HEAD
+[unreleased]: https://github.com/koja-lang/vscode-koja/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/koja-lang/vscode-koja/compare/v0.5.0...v0.6.0
+[0.5.0]: https://github.com/koja-lang/vscode-koja/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/koja-lang/vscode-koja/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/koja-lang/vscode-koja/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/koja-lang/vscode-koja/compare/v0.1.1...v0.2.0

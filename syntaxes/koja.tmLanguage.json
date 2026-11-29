@@ -9,14 +9,19 @@
     { "include": "#annotations" },
     { "include": "#test-definition" },
     { "include": "#alias-member" },
+    { "include": "#const-declaration" },
+    { "include": "#enum-declaration" },
+    { "include": "#type-declaration" },
     { "include": "#function-reference" },
     { "include": "#function-definition" },
     { "include": "#function-call" },
     { "include": "#keywords" },
     { "include": "#operators" },
     { "include": "#primitive-types" },
-    { "include": "#package-constants" },
     { "include": "#package-qualifier" },
+    { "include": "#struct-literal" },
+    { "include": "#qualified-type" },
+    { "include": "#package-constants" },
     { "include": "#types" },
     { "include": "#typed-assignment" },
     { "include": "#identifiers" }
@@ -227,7 +232,34 @@
       "patterns": [
         {
           "name": "entity.name.type.koja",
-          "match": "\\b[A-Z][a-zA-Z0-9]*\\b"
+          "match": "\\b[A-Z][a-zA-Z0-9_]*\\b"
+        }
+      ]
+    },
+    "struct-literal": {
+      "patterns": [
+        {
+          "comment": "An uppercase identifier before `{` is always a struct or struct-variant name, never a constant.",
+          "match": "\\b([A-Z][a-zA-Z0-9_]*)(?=\\{)",
+          "captures": {
+            "1": { "name": "entity.name.type.koja" }
+          }
+        }
+      ]
+    },
+    "qualified-type": {
+      "patterns": [
+        {
+          "comment": "An uppercase segment after `.` is a qualified type or enum variant such as `Version.HTTP1_1` or `HTTP.URI`.",
+          "match": "(?<=\\.)([A-Z][a-zA-Z0-9_]*)\\b",
+          "captures": {
+            "1": {
+              "patterns": [
+                { "include": "#primitive-types" },
+                { "include": "#types" }
+              ]
+            }
+          }
         }
       ]
     },
@@ -243,7 +275,7 @@
       "patterns": [
         {
           "comment": "Packages are PascalCase and only ever appear as the head of a dotted path: `Net.TCPSocket`, `HTTP.Headers.new()`, `alias JSON.Encoder as JSONEncoder`. Match the leading PascalCase token when followed by `.PascalCase` so it gets the namespace classification rather than the generic type rule.",
-          "match": "\\b([A-Z][a-zA-Z0-9]*)(?=\\.[A-Z])",
+          "match": "\\b([A-Z][a-zA-Z0-9_]*)(?=\\.[A-Z])",
           "captures": {
             "1": { "name": "entity.name.namespace.koja" }
           }
@@ -265,11 +297,144 @@
       "patterns": [
         {
           "comment": "`alias Pkg.func` and `alias Pkg.CONST` bind a package-level function or constant. The head is a package, not a type, and the member is the bound name.",
-          "match": "\\b(alias)\\s+([A-Z][a-zA-Z0-9]*)\\.([a-z_][a-z0-9_]*\\??|[A-Z][A-Z0-9_]+)(?![A-Za-z0-9_?])",
+          "match": "\\b(alias)\\s+([A-Z][a-zA-Z0-9_]*)\\.([a-z_][a-z0-9_]*\\??|[A-Z][A-Z0-9_]+)(?![A-Za-z0-9_?])",
           "captures": {
             "1": { "name": "keyword.other.koja" },
             "2": { "name": "entity.name.namespace.koja" },
             "3": { "name": "entity.name.function.koja" }
+          }
+        }
+      ]
+    },
+    "const-declaration": {
+      "patterns": [
+        {
+          "comment": "Keep ALL_CAPS constant names scoped as constants even when qualified under an owner type like `const Duration.ZERO`.",
+          "match": "\\b(const)\\s+((?:[A-Z][a-zA-Z0-9_]*\\.)*)([A-Z][A-Z0-9_]+)\\b",
+          "captures": {
+            "1": { "name": "keyword.other.koja" },
+            "2": {
+              "patterns": [
+                {
+                  "name": "entity.name.namespace.koja",
+                  "match": "[A-Z][a-zA-Z0-9_]*"
+                }
+              ]
+            },
+            "3": { "name": "constant.other.koja" }
+          }
+        }
+      ]
+    },
+    "enum-declaration": {
+      "patterns": [
+        {
+          "comment": "Highlight the enum header and its leading variant list so ALL_CAPS variants such as `HTTP1_0` match PascalCase variants as types.",
+          "begin": "^(\\s*)(?:(priv)\\s+)?(enum)\\s+((?:[A-Z][a-zA-Z0-9_]*\\.)*)([A-Z][a-zA-Z0-9_]*)\\b",
+          "beginCaptures": {
+            "2": { "name": "keyword.other.fn.koja" },
+            "3": { "name": "storage.type.koja" },
+            "4": {
+              "patterns": [
+                {
+                  "name": "entity.name.namespace.koja",
+                  "match": "[A-Z][a-zA-Z0-9_]*"
+                }
+              ]
+            },
+            "5": { "name": "entity.name.type.koja" }
+          },
+          "end": "(?=^\\s*(?:@|\\b(?:end|fn|priv|const|test|struct|enum|protocol)\\b))",
+          "patterns": [
+            { "include": "#comments" },
+            {
+              "comment": "Match unit, tuple, and struct variant declarations at the start of a line inside the variant header.",
+              "match": "^\\s*([A-Z][a-zA-Z0-9_]*)\\b(?=\\s*(?:$|[#({]))",
+              "captures": {
+                "1": { "name": "entity.name.type.koja" }
+              }
+            },
+            { "include": "#strings" },
+            { "include": "#numbers" },
+            { "include": "#function-reference" },
+            { "include": "#function-call" },
+            { "include": "#keywords" },
+            { "include": "#operators" },
+            { "include": "#primitive-types" },
+            { "include": "#package-qualifier" },
+            { "include": "#struct-literal" },
+            { "include": "#qualified-type" },
+            { "include": "#package-constants" },
+            { "include": "#types" },
+            { "include": "#typed-assignment" },
+            { "include": "#identifiers" }
+          ]
+        }
+      ]
+    },
+    "type-declaration": {
+      "patterns": [
+        {
+          "comment": "Scope ALL_CAPS type names such as `struct URI` and `protocol IO.Writer` as types instead of constants.",
+          "match": "\\b(struct|protocol|builtin)\\s+((?:[A-Z][a-zA-Z0-9_]*\\.)*)([A-Z][a-zA-Z0-9_]*)\\b",
+          "captures": {
+            "1": { "name": "storage.type.koja" },
+            "2": {
+              "patterns": [
+                {
+                  "name": "entity.name.namespace.koja",
+                  "match": "[A-Z][a-zA-Z0-9_]*"
+                }
+              ]
+            },
+            "3": {
+              "patterns": [
+                { "include": "#primitive-types" },
+                { "include": "#types" }
+              ]
+            }
+          }
+        },
+        {
+          "comment": "Scope type targets after `type`, `extend`, and `impl` as types.",
+          "match": "\\b(type|extend|impl)\\s+((?:[A-Z][a-zA-Z0-9_]*\\.)*)([A-Z][a-zA-Z0-9_]*)\\b",
+          "captures": {
+            "1": { "name": "keyword.other.koja" },
+            "2": {
+              "patterns": [
+                {
+                  "name": "entity.name.namespace.koja",
+                  "match": "[A-Z][a-zA-Z0-9_]*"
+                }
+              ]
+            },
+            "3": {
+              "patterns": [
+                { "include": "#primitive-types" },
+                { "include": "#types" }
+              ]
+            }
+          }
+        },
+        {
+          "comment": "Scope type targets after `for` in `impl` headers as types.",
+          "match": "\\b(for)\\s+((?:[A-Z][a-zA-Z0-9_]*\\.)*)([A-Z][a-zA-Z0-9_]*)\\b",
+          "captures": {
+            "1": { "name": "keyword.control.loop.koja" },
+            "2": {
+              "patterns": [
+                {
+                  "name": "entity.name.namespace.koja",
+                  "match": "[A-Z][a-zA-Z0-9_]*"
+                }
+              ]
+            },
+            "3": {
+              "patterns": [
+                { "include": "#primitive-types" },
+                { "include": "#types" }
+              ]
+            }
           }
         }
       ]
