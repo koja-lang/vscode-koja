@@ -4,15 +4,18 @@
 [![GitHub Release](https://img.shields.io/github/v/release/koja-lang/vscode-koja)](https://github.com/koja-lang/vscode-koja/releases)
 [![Last Updated](https://img.shields.io/github/last-commit/koja-lang/vscode-koja.svg)](https://github.com/koja-lang/vscode-koja/commits/main)
 
-A [VS Code](https://code.visualstudio.com) extension for the [Koja programming language](https://github.com/koja-lang/koja). Works in VS Code and compatible editors (Cursor, VSCodium, Windsurf).
+A [VS Code](https://code.visualstudio.com) extension for the [Koja programming language](https://kojalang.org). Works in VS Code and compatible editors (Cursor, VSCodium, Windsurf).
 
 ## Getting started
 
-**1. Install the language server.** The extension looks up `koja` and `koja-lsp` on your `$PATH`.
+**1. Install Koja.** The extension looks up `koja` and `koja-lsp` on your `$PATH`. The install script puts both there:
 
-- Installed Koja with [asdf](https://github.com/koja-lang/asdf-koja)? You already have both. Every install ships a version-matched `koja-lsp` alongside the `koja` compiler on your `$PATH`. Nothing else to do.
-- Building Koja from source instead? Follow the [Koja installation guide](https://github.com/koja-lang/koja/blob/main/INSTALLING.md).
-- Or point the extension at specific binaries in your settings:
+```sh
+curl -fsSL https://get.kojalang.org | sh
+```
+
+- For Homebrew, asdf, or a build from source, see the [installation guide](https://kojalang.org/install/). Every prebuilt install includes a `koja-lsp` that matches the compiler.
+- To use other binaries, set their paths in your settings:
 
   ```json
   {
