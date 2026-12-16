@@ -10,7 +10,7 @@ A [VS Code](https://code.visualstudio.com) extension for the [Koja programming l
 
 **1. Install the language server.** The extension looks up `koja` and `koja-lsp` on your `$PATH`.
 
-- Installed Koja with [asdf](https://github.com/koja-lang/asdf-koja)? You already have both. Every install ships a version-matched `koja-lsp` alongside the `koja` compiler on your `$PATH`. Nothing else to do.
+- Installed a [prebuilt Koja](https://kojalang.org/install/)? You already have both. Every install ships a version-matched `koja-lsp` alongside the `koja` compiler on your `$PATH`. Nothing else to do.
 - Building Koja from source instead? Follow the [Koja installation guide](https://github.com/koja-lang/koja/blob/main/INSTALLING.md).
 - Or point the extension at specific binaries in your settings:
 

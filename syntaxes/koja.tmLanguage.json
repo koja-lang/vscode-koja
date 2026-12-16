@@ -215,8 +215,9 @@
           "match": "\\|"
         },
         {
-          "name": "keyword.operator.optional.koja",
-          "match": "\\?"
+          "comment": "The ternary `?` and `:`. A ternary `:` has space on both sides, so the colon in `name: Type` does not match.",
+          "name": "keyword.operator.ternary.koja",
+          "match": "\\?|(?<!\\S):(?!\\S)"
         }
       ]
     },
@@ -478,7 +479,7 @@
     "typed-assignment": {
       "patterns": [
         {
-          "match": "\\b([a-z_][a-zA-Z0-9_]*)\\s*(:)\\s*",
+          "match": "\\b([a-z_][a-zA-Z0-9_]*\\??)(:)\\s*",
           "captures": {
             "1": { "name": "variable.other.koja" },
             "2": { "name": "punctuation.separator.type.koja" }
@@ -490,7 +491,7 @@
       "patterns": [
         {
           "name": "variable.other.koja",
-          "match": "\\b[a-z_][a-zA-Z0-9_]*\\b"
+          "match": "\\b[a-z_][a-zA-Z0-9_]*\\??"
         }
       ]
     }
