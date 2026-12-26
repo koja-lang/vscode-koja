@@ -20,12 +20,12 @@
     { "open": "\"", "close": "\"" }
   ],
   "indentationRules": {
-    "increaseIndentPattern": "^\\s*(priv\\s+)?(fn|test|if|else|for|loop|while|match|cond|receive|struct|enum|builtin|protocol|impl|extend|when|do)\\b",
+    "increaseIndentPattern": "^\\s*(priv\\s+)?(def|fn|test|if|else|for|loop|while|match|cond|receive|struct|enum|builtin|protocol|impl|extend|when|do)\\b(?!.*\\bend\\s*$)|->\\s*$",
     "decreaseIndentPattern": "^\\s*(end|else)\\b"
   },
   "folding": {
     "markers": {
-      "start": "^\\s*(priv\\s+)?(fn|test|if|for|loop|while|match|cond|receive|struct|enum|builtin|protocol|impl|extend)\\b",
+      "start": "^\\s*(priv\\s+)?(def|fn|test|if|for|loop|while|match|cond|receive|struct|enum|builtin|protocol|impl|extend)\\b(?!.*\\bend\\s*$)|\\b(fn|rescue)\\b.*->\\s*$",
       "end": "^\\s*end\\b"
     }
   }
