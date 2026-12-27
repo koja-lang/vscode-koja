@@ -105,6 +105,7 @@ Supports features for Koja 0.19.
 
 Initial release.
 
+[0.7.0]: https://github.com/koja-lang/vscode-koja/compare/v0.6.2...v0.7.0
 [0.6.2]: https://github.com/koja-lang/vscode-koja/compare/v0.6.1...v0.6.2
 [0.6.1]: https://github.com/koja-lang/vscode-koja/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/koja-lang/vscode-koja/compare/v0.5.0...v0.6.0
