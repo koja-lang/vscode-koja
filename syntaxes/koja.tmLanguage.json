@@ -135,7 +135,7 @@
         },
         {
           "name": "keyword.other.fn.koja",
-          "match": "\\b(fn|priv)\\b"
+          "match": "\\b(def|fn|priv)\\b"
         },
         {
           "name": "keyword.other.end.koja",
@@ -345,7 +345,7 @@
             },
             "5": { "name": "entity.name.type.koja" }
           },
-          "end": "(?=^\\s*(?:@|\\b(?:end|fn|priv|const|test|struct|enum|protocol)\\b))",
+          "end": "(?=^\\s*(?:@|\\b(?:end|def|fn|priv|const|test|struct|enum|protocol)\\b))",
           "patterns": [
             { "include": "#comments" },
             {
@@ -457,7 +457,7 @@
     "function-definition": {
       "patterns": [
         {
-          "match": "\\b(fn)\\s+([a-z_][a-z0-9_]*\\??)",
+          "match": "\\b(def)\\s+([a-z_][a-z0-9_]*\\??)",
           "captures": {
             "1": { "name": "keyword.other.fn.koja" },
             "2": { "name": "entity.name.function.koja" }
@@ -468,8 +468,9 @@
     "function-call": {
       "patterns": [
         {
+          "comment": "A reserved word before `(` is not a call, as in `fn (a: Int) ->`, `not (a and b)`, and `return (a, b)`. The word list is the keyword table of the lexer plus `and` and `or`. The `(?!\\?)` guard keeps a name such as `fail?` a call, and a name after a dot skips the list.",
           "name": "meta.function-call.koja",
-          "match": "\\b([a-z_][a-z0-9_]*\\??)\\s*(?:<[^>]*>)?\\s*(?=\\()",
+          "match": "\\b(?:(?<=\\.)|(?!(?:after|alias|and|assert|break|builtin|cond|const|def|else|end|enum|extend|fail|false|fn|for|if|impl|in|loop|match|not|or|priv|protocol|receive|rescue|return|self|spawn|struct|test|true|try|type|unless|when|while)\\b(?!\\?)))([a-z_][a-z0-9_]*\\??)\\s*(?:<[^>]*>)?\\s*(?=\\()",
           "captures": {
             "1": { "name": "entity.name.function.koja" }
           }

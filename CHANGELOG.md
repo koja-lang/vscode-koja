@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.0] - 2026-12-27
+
+Supports features for Koja 0.22.
+
+### Added
+
+- Syntax highlighting, auto-indent, and folding for the `def` keyword, which declares a function in Koja 0.22.
+- Auto-indent after a line that ends with `->`. This covers a block closure, a `rescue` handler that is a block, and a `match` arm.
+
+### Changed
+
+- A name after `fn` no longer highlights as a function name. In Koja 0.22 `fn` makes a closure, so the name in `fn issue ->` is a parameter.
+
+### Fixed
+
+- A keyword before `(` highlights as a keyword and not as a function call, as in `fn (a: Int, b: Int) ->`, `not (a and b)`, and `return (a, b)`.
+- A block that opens and closes on one line, such as `fn x -> x + 1 end`, no longer indents the next line.
+
 ## [0.6.2] - 2026-12-16
 
 ### Fixed
@@ -87,6 +105,7 @@ Supports features for Koja 0.19.
 
 Initial release.
 
+[0.7.0]: https://github.com/koja-lang/vscode-koja/compare/v0.6.2...v0.7.0
 [0.6.2]: https://github.com/koja-lang/vscode-koja/compare/v0.6.1...v0.6.2
 [0.6.1]: https://github.com/koja-lang/vscode-koja/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/koja-lang/vscode-koja/compare/v0.5.0...v0.6.0

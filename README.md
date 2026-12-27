@@ -54,7 +54,7 @@ and run **Extensions: Install from VSIX…** from the command palette, selecting
 
 For a `.koja` file, the extension selects the nearest `koja.toml` with `koja -S`. The shared terminal keeps its working directory. A `.kojs` script still runs by its file path.
 
-`koja test` has no per-test filter, so running one test from the Testing view runs its whole project and reports every result.
+A run of one test from the Testing view or from the `Run test` code lens passes `--only <file>:<line>` to `koja test`, so only that test runs.
 
 ## Settings
 
